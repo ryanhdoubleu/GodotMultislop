@@ -1,8 +1,7 @@
-[gd_scene load_steps=43 format=4 uid="uid://7ouqkxvudoom"]
+[gd_scene load_steps=38 format=4 uid="uid://7ouqkxvudoom"]
 
 [ext_resource type="Script" uid="uid://b02svodvgn6xi" path="res://scripts/world.gd" id="1_dx0hx"]
 [ext_resource type="Texture2D" uid="uid://nkdujvd77qow" path="res://textures/dev_orange.png" id="2_45nn8"]
-[ext_resource type="Texture2D" uid="uid://dln2jyperfum3" path="res://textures/dev_red.png" id="3_pa5et"]
 [ext_resource type="PackedScene" uid="uid://bak8ltrhbmlv5" path="res://utils/CSGStairMaker3D.tscn" id="4_4ji1j"]
 [ext_resource type="PackedScene" uid="uid://gcs0a01juibp" path="res://scenes/player.tscn" id="4_tw4jc"]
 [ext_resource type="Texture2D" uid="uid://f3wj126c5das" path="res://textures/kenney-grey-checkerboard-cc0.png" id="5_jlhfk"]
@@ -33,26 +32,6 @@ polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u8ckk"]
 albedo_texture = ExtResource("2_45nn8")
 uv1_scale = Vector3(10, 10, 10)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2dy7r"]
-albedo_texture = ExtResource("3_pa5et")
-uv1_scale = Vector3(0.1, 0.1, 0.1)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gkj5v"]
-albedo_texture = ExtResource("3_pa5et")
-uv1_scale = Vector3(0.1, 0.1, 0.1)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8b2xf"]
-albedo_texture = ExtResource("3_pa5et")
-uv1_scale = Vector3(0.1, 0.1, 0.1)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ccgqp"]
-albedo_texture = ExtResource("3_pa5et")
-uv1_scale = Vector3(0.1, 0.1, 0.1)
-uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f47nt"]
 albedo_texture = ExtResource("5_jlhfk")
@@ -279,36 +258,13 @@ environment = SubResource("Environment_hp1u7")
 [node name="Blockouts" type="Node" parent="PhysicalWorld"]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="PhysicalWorld/Blockouts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0160522, 0, 0.0263557)
 navigation_mesh = SubResource("NavigationMesh_m8np1")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="PhysicalWorld/Blockouts/NavigationRegion3D"]
 material_override = SubResource("StandardMaterial3D_u8ckk")
 use_collision = true
 size = Vector3(100, 0.128, 100)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="PhysicalWorld/Blockouts/NavigationRegion3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0101, 2, 50)
-material_override = SubResource("StandardMaterial3D_2dy7r")
-use_collision = true
-size = Vector3(100, 5, 1)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="PhysicalWorld/Blockouts/NavigationRegion3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -50)
-material_override = SubResource("StandardMaterial3D_gkj5v")
-use_collision = true
-size = Vector3(100, 5, 1)
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="PhysicalWorld/Blockouts/NavigationRegion3D"]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 50, 2, 0)
-material_override = SubResource("StandardMaterial3D_8b2xf")
-use_collision = true
-size = Vector3(100, 5, 1)
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="PhysicalWorld/Blockouts/NavigationRegion3D"]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -50, 2, 0)
-material_override = SubResource("StandardMaterial3D_ccgqp")
-use_collision = true
-size = Vector3(100, 5, 1)
 
 [node name="CSGStairMaker3D" parent="PhysicalWorld/Blockouts" instance=ExtResource("4_4ji1j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95211, 1.9336, -17.1721)
@@ -420,6 +376,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2879, -5.4276)
 shape = SubResource("BoxShape3D_wpffq")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Interactables/PushCube"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4532, 0, 0)
+
+[node name="InteractableComponent" type="Node" parent="Interactables/PushCube"]
+script = ExtResource("8_qtapo")
+metadata/_custom_type_script = "uid://uwm7oxj8gi5x"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Interactables"]
 transform = Transform3D(-1.31134e-08, -0.3, 0, 0.3, -1.31134e-08, 0, 0, 0, 0.3, 7.5538, 2.06392, -4.93605)
@@ -487,7 +448,7 @@ libraries = {
 script = ExtResource("8_qtapo")
 
 [node name="Player" parent="." instance=ExtResource("4_tw4jc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.148, 0.560755, -0.584348)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.13774, 0.489127, -0.56029)
 
 [node name="Ladder" parent="." instance=ExtResource("9_xpfpo")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.7488, -2.44018, 3.30053)

@@ -120,7 +120,6 @@ func _push_away_rigid_bodies():
 			var push_force = mass_ratio * 5.0
 			c.get_collider().apply_impulse(push_dir * velocity_diff_in_push_dir * push_force, c.get_position() - c.get_collider().global_position)
 
-
 func _snap_down_to_stairs_check() -> void:
 	var did_snap := false
 	var floor_below : bool = %StairsBelowRayCast3D.is_colliding() and not is_surface_too_steep(%StairsBelowRayCast3D.get_collision_normal())
